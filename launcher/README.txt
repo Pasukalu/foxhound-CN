@@ -1,85 +1,43 @@
-Foxhound (pre-release)
-======================
+Foxhound 中文版（v0.8.2）
+=========================
 
-A compatibility layer that runs one Xbox Series title on Windows.
-No game files are included, and none will be: bring your own copy.
+用于在 Windows 上原生运行自有 Xbox Series 游戏副本的兼容层（针对 NVIDIA RTX 优化）。
+本程序不包含任何游戏文件，需自备合法获取的游戏副本。
 
-What you need
--------------
-- Your own copy of the title (its folder with the .exe).
-- Windows 11, 64-bit (Windows 10's Direct3D 12 lacks Shader Model 6.6; the
-  program says so and stops), a DirectX 12 graphics card with current drivers.
-- 32 GB of RAM (the tested run has 27 GB committed: keep the page file on), an
-  SSD for the title's files.
-- 12 GB of video memory for the Series X profile at 1440p. Less: choose the
-  Series S profile ("1080p class").
-- Only for DLSS: NVIDIA's Streamline SDK, downloaded by you from NVIDIA
-  (github.com/NVIDIA-RTX/Streamline, a release .zip; its licence does not let
-  it be shipped here).
-
-Tested on one PC only: RTX 4070 SUPER 12 GB, Ryzen 7 7800X3D, 32 GB RAM,
-Windows 11, 1440p, Series X profile, DLSS Quality.
-
-Start
------
-1. Unpack the .zip anywhere. Keep Foxhound.exe and victory.exe together.
-2. Start Foxhound.exe. Windows may warn about an unknown publisher (the
-   programs are not signed): "More info" > "Run anyway". You can build both
-   programs yourself from the source instead (see the repository's README).
-3. First start: choose the folder that holds your copy of the title. This is
-   asked once. A shortcut "Foxhound" is put on the desktop.
-   "Cache folder" (optional): where the translated shaders and compiled
-   pipelines are kept (several GB). The default is on drive C:; choose a
-   folder on another drive if C: is short of room. They are made again
-   there on the next start.
-4. Choose your settings and press Play.
-   "Recommended settings" (top right) checks this PC: graphics card and
-   its memory, monitor resolution and refresh rate, RAM, processor threads
-   and Windows' GPU scheduling. It shows what it found and what it would
-   set, and sets it only if you agree. Measured on one PC (RTX 4070 SUPER
-   12 GB, 1440p); for other hardware its choices are rules, not tests.
-   - First time, and after an update of Foxhound: the title's shaders are
-     translated behind a loading screen (2 to 5 minutes).
-   - Every time: the pipelines earlier runs asked for are compiled (seconds;
-     minutes after an update of Foxhound or of the graphics driver).
-   - The first time you reach a scene, its pipelines are compiled while you
-     play (short hitches). They are remembered; the next start compiles them
-     ahead.
-5. While playing, F1 opens the settings. Each one says whether it takes
-   effect "at once" or "after restart". "Controls", "Restart the game" and
-   "Quit the game" are there too.
-
-Controls
+系统要求
 --------
-A gamepad works. For keyboard and mouse, "Controls" in the launcher or the F1
-menu gives every pad function two keys or mouse buttons and sets mouse look
-(on/off, sensitivity, invert). Changes apply at once. Defaults: WASD move,
-mouse or IJKL look, Enter or Space = A, Backspace = B, X = X, Y = Y,
-Esc = Menu, Tab = View, Q/E = bumpers, right/left mouse button or Z/C =
-left/right trigger, F or Shift = left stick press, H or middle button = right
-stick press, arrow keys = d-pad.
+- 自有合法游戏副本（包含游戏 .exe 的目录）。
+- Windows 11 64 位（Windows 10 需由启动器自动下载 Microsoft D3D12 Agility SDK 放入同级 D3D12 文件夹）。
+- 支持 DirectX 12（Shader Model 6.6 / Mesh Shader）的显卡及最新驱动。
+- 32 GB 及以上内存（建议保持 Windows 页面文件/虚拟内存开启，总提交内存约 48 GB），SSD 固态硬盘。
+- 1440p Series X 配置建议 12 GB 及以上显存；12 GB 以下显存建议选择 1080p 档位（Series S 配置）。
+- 如需开启 DLSS / DLSS 帧生成：需自行从 NVIDIA 官方下载 Streamline SDK
+  (https://github.com/NVIDIA-RTX/Streamline/releases，例如 streamline-sdk-v2.14.16.zip)，
+  解压后在启动器“Streamline 目录”中指定，或在 Foxhound.exe 同级放置名为 streamline 的文件夹。
 
-Settings
+快速上手
 --------
-Resolution       1080p class = Series S profile (lightest, no DLSS);
-                 1440p or 4K = Series X profile.
-DLSS             Off / DLAA / Quality / Balanced / Performance. NVIDIA only,
-                 needs the Streamline folder.
-Frame Generation RTX 40 or later, with DLSS. Experimental.
-Display          Fullscreen (borderless) / borderless window / window.
-VRAM limit       The most video memory the layer plans with. Auto = what
-                 Windows reports for your card.
-Texture loading  All detail loaded (12 GB or more) / detail on demand.
-Frame rate       The title's own 30 fps / a 60 fps target (experimental).
-Process priority Normal / above normal / high.
-Further switches One NAME=value a line; see the repository's README.
+1. 保持 Foxhound.exe 与 victory.exe 在同一目录下。
+2. 运行 Foxhound.exe。
+3. 首次启动会提示选择游戏目录（包含游戏 .exe 的文件夹），并在桌面创建快捷方式。
+   “缓存目录”（可选）：用于存放转译后的着色器与预编译管线（约数 GB），默认在 C 盘，可改为其他磁盘。
+4. 点击右上角“推荐设置”可按本机硬件自动推荐参数，或手动调整后点击“开始游戏”：
+   - 首次运行及更新版本后：加载界面会自动转译游戏着色器（约 2–5 分钟，仅一次）。
+   - 每次启动前：自动预编译历史运行记录过的渲染管线（平时数秒；更新版本或显卡驱动后较久）。
+   - 首次进入某个新场景时可能出现短暂卡顿或物体延迟显示，之后会自动记忆并在下次启动前预编译。
+5. 游戏内按 F1 可随时呼出设置菜单（可修改控制键位、重启或退出游戏）。
 
-Where things are
-----------------
-Settings   %LOCALAPPDATA%\foxhound\launcher.ini
-Logs       %LOCALAPPDATA%\foxhound\logs   (attach the newest to a bug report)
-Caches     %LOCALAPPDATA%\victory\cache   (shaders and pipelines; safe to delete)
-Saves      %LOCALAPPDATA%\victory\data
-Controls   %LOCALAPPDATA%\foxhound\controls.txt
+键鼠控制
+--------
+支持手柄。键盘与鼠标可在启动器或游戏内 F1 菜单点击“键鼠控制”自由改键并实时生效。
+默认键位：WASD 移动，鼠标或 IJKL 转动视角，Enter/空格 = A，Backspace = B，X = X，Y = Y，
+Esc = 菜单，Tab = 视图，Q/E = 左右肩键，鼠标右键/左键或 Z/C = 左右扳机，
+F/Shift = 左摇杆按下，H/鼠标中键 = 右摇杆按下，方向键 = 十字键。
 
-Known problems are listed in the release notes and the repository's README.
+文件位置
+--------
+启动器设置   %LOCALAPPDATA%\foxhound\launcher.ini
+运行日志     %LOCALAPPDATA%\foxhound\logs
+键鼠配置     %LOCALAPPDATA%\foxhound\controls.txt
+着色器缓存   %LOCALAPPDATA%\victory\cache（可安全删除）
+游戏存档     %LOCALAPPDATA%\victory\data

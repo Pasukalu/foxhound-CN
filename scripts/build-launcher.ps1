@@ -6,13 +6,14 @@
 #                                             target\foxhound-windows-x64 and its .zip
 param([switch]$Package)
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $repo = Split-Path $PSScriptRoot -Parent
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path $csc)) { throw "No $csc (the .NET Framework 4 compiler)." }
 $out = Join-Path $repo 'target\launcher'
 New-Item -ItemType Directory -Force $out | Out-Null
 $exe = Join-Path $out 'Foxhound.exe'
-& $csc -nologo -target:winexe -platform:x64 -optimize+ "-out:$exe" -r:System.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll (Join-Path $repo 'launcher\Launcher.cs')
+& $csc -nologo -utf8output -codepage:65001 -target:winexe -platform:x64 -optimize+ "-out:$exe" -r:System.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll (Join-Path $repo 'launcher\Launcher.cs')
 if ($LASTEXITCODE -ne 0) { throw 'the launcher did not compile' }
 "built $exe"
 if ($Package) {
@@ -23,7 +24,8 @@ if ($Package) {
     # (cargo writes its progress to the error stream: that must not end this script)
     $ErrorActionPreference = 'Continue'
     try { & cargo build --profile dist --locked -p victory --target-dir (Join-Path $repo 'target\dist'); $built = $LASTEXITCODE }
-    finally { Pop-Location; Remove-Item Env:RUSTFLAGS; $ErrorActionPreference = 'Stop' }
+    finally { Pop-Location; Remove-Item Env:RUSTFLAGS; $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue' }
     if ($built -ne 0) { throw 'the layer did not build' }
     $victory = Join-Path $repo 'target\dist\dist\victory.exe'
     $dir = Join-Path $repo 'target\foxhound-windows-x64'

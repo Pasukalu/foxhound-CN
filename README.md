@@ -1,3 +1,11 @@
+# foxhound (中文版 / Chinese Edition)
+
+> **简体中文说明**：本仓库为 [readmet3xt-lab/foxhound](https://github.com/readmet3xt-lab/foxhound) 的简体中文汉化版，包含全中文图形启动器（`Foxhound.exe`）、F1 游戏内中文设置菜单与键鼠改键界面。
+> - 完整中文文档与使用说明请查看 **[README_CN.md](README_CN.md)**
+> - 直接下载编译好的中文发布包请前往 **[Releases](https://github.com/Pasukalu/foxhound-CN/releases/latest)**
+
+---
+
 # foxhound
 
 A fork of [VIctory](https://github.com/Marvisak/VIctory), a compatibility layer that runs an Xbox Series title
